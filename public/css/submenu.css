@@ -1,0 +1,190 @@
+/* ===== KHUNG SUBMENU TRƯỢT NGANG ===== */
+#sidebar .dropdown {
+  position: relative;
+}
+
+/* Khung submenu tổng */
+#sidebar .submenu-box  {
+  position: absolute;
+  top: 0;
+  left: 100%; /* nằm bên phải menu cha */
+  background-color: #f8faff;
+  border: 2px solid #497fc1;
+  border-radius: 10px;
+  padding: 10px 0;
+  width: 200px;
+  box-shadow: 4px 4px 12px rgba(0,0,0,0.2);
+
+  /* Ẩn ban đầu */
+  opacity: 0;
+  transform: translateX(15px);
+  pointer-events: none;
+  transition: all 0.35s ease;
+  z-index: 3000;
+}
+
+/* Khi hover vào mục cha thì hiện khung trượt ra */
+#sidebar .dropdown:hover > .submenu-box {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+/* Danh sách con bên trong khung */
+#sidebar .submenu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#sidebar .submenu li a {
+  display: block;
+  padding: 10px 15px;
+  font-size: 17px;
+  color: #1e293b;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border-radius: 6px;
+}
+
+#sidebar .submenu li a:hover {
+  background-color: #d0d8f0;
+  transform: translateX(5px);
+}
+
+/* submenu cấp 2 (trong Gạo) — nằm sang bên phải khung chính */
+#sidebar .submenu .submenu-box {
+  left: 100%;
+  top: 0;
+  background-color: #eef3ff;
+  border-color: #6da0e6;
+}
+
+/* hiệu ứng “bay ra từ phải” cho cấp 2 */
+#sidebar .submenu .dropdown:hover > .submenu-box {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+/* ===== CSS CHO MEGATRON (Thêm vào cuối file) ===== */
+
+/* 1. Ghi đè lại .submenu-box MẶC ĐỊNH khi nó là .megamenu */
+#sidebar .submenu-box.megamenu {
+  /* Cho nó rộng hơn nhiều so với 200px cũ */
+  width: 650px; 
+  padding: 20px; /* Thêm đệm xung quanh cho đẹp */
+
+  /* Dùng Flexbox để xếp các cột con nằm ngang */
+  display: flex;
+  gap: 25px; /* Khoảng cách giữa các cột */
+}
+
+/* 2. Định dạng cột danh sách */
+.megamenu-column {
+  /* Mỗi cột danh sách chiếm 1 phần không gian.
+    Vì có 2 cột .megamenu-column và 1 cột .megamenu-promo
+    (tổng cộng 3 flex: 1), nên mỗi cột sẽ chiếm 1/3
+  */
+  flex: 1; 
+}
+
+/* Xóa nền và border của các ul bên trong 
+  (vì .megamenu-box đã có nền rồi) 
+*/
+.megamenu-column .submenu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Tinh chỉnh link bên trong cột */
+.megamenu-column .submenu li a {
+  font-size: 16px; /* Có thể nhỏ hơn một chút */
+  padding: 8px 12px;
+}
+
+/* 3. Định dạng cột quảng cáo (promo) */
+.megamenu-promo {
+  flex: 1; /* Cột này cũng chiếm 1 phần */
+  display: flex;
+  flex-direction: column; /* Xếp hình và nút theo chiều dọc */
+  align-items: center; /* Căn giữa theo chiều ngang */
+  justify-content: center; /* Căn giữa theo chiều dọc */
+  border-left: 1px solid #dcdcdc; /* Thêm đường kẻ phân cách */
+  padding-left: 20px;
+}
+
+.megamenu-promo img {
+  max-width: 100%; /* Đảm bảo ảnh không bị vỡ khung */
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 20px; /* Khoảng cách từ ảnh tới nút */
+}
+
+/* 4. Định dạng nút "MUA SẮM NGAY" */
+.promo-button {
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #007bff;
+  text-decoration: none;
+  border: 2px solid #007bff;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  text-transform: uppercase; /* Viết hoa */
+}
+
+.promo-button:hover {
+  background-color: #007bff;
+  color: #ffffff;
+}
+
+
+/* --- BỔ SUNG: BIẾN MŨI TÊN THÀNH NÚT --- */
+
+/* 1. Chừa khoảng trống bên phải cho nút */
+#sidebar .dropdown > a {
+  position: relative; /* Biến thẻ <a> thành khung chứa */
+  
+  /* * Chừa một khoảng trống 50px bên phải
+   * để đủ chỗ cho cái nút mũi tên
+  */
+  padding-right: 50px; 
+}
+
+/* 2. Tạo nút mũi tên (bằng pseudo-element ::after) */
+#sidebar .dropdown > a::after {
+  /* Đây là nội dung mũi tên (dùng ký tự › đẹp hơn >) */
+  content: '›'; 
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  font-weight: bold;
+  color: #497fc1; /* Màu mũi tên (giống màu header) */
+
+  /* --- Phần tạo HỘP --- */
+  position: absolute; /* Đặt nó lơ lửng bên trong <a> */
+  right: 15px;      /* Cách lề phải 15px */
+  top: 50%;         /* Căn giữa theo chiều dọc (bước 1) */
+  transform: translateY(-50%); /* Căn giữa theo chiều dọc (bước 2) */
+  
+  border: 1px solid #497fc1; /* Viền hộp */
+  width: 24px;
+  height: 24px;
+  border-radius: 6px; /* Bo góc */
+  
+  /* Căn chữ mũi tên vào giữa hộp */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Hiệu ứng chuyển động */
+  transition: all 0.2s ease;
+}
+
+/* 3. Hiệu ứng khi hover vào link cha */
+#sidebar .dropdown:hover > a::after {
+  background-color: #497fc1;
+  color: white;
+}

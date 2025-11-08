@@ -1,0 +1,112 @@
+/* CSS cho bố cục chính */
+.admin-container {
+            /* max-width: 1200px;  (XÓA bỏ) */
+            margin: 20px auto; 
+            display: flex;
+            gap: 20px;
+            padding: 0 20px;
+
+        }
+
+        /* CSS cho form và bảng (như chúng ta đã làm) */
+        .form-container, .list-container {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .form-container { 
+            flex-basis: 30%; 
+            align-self: flex-start; /* Giữ form ở trên cùng */
+        }
+        .list-container { flex-basis: 70%; }
+        .form-container h2 { margin-top: 0; color: #333; border-bottom: 2px solid #007bff; padding-bottom: 10px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
+        .form-group input[type="text"], 
+        .form-group input[type="number"], 
+        .form-group textarea { 
+            width: 100%; 
+            padding: 10px; 
+            border: 1px solid #ddd; 
+            border-radius: 4px; 
+            box-sizing: border-box; 
+        }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+        .btn { padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; font-weight: bold; text-decoration: none; display: inline-block; text-align: center; }
+        .btn-primary { background-color: #007bff; color: white; width: 100%; }
+        .btn-primary:hover { background-color: #0056b3; }
+        .btn-secondary { background-color: #6c757d; color: white; width: 100%; margin-top: 10px; }
+        .btn-secondary:hover { background-color: #5a6268; }
+        .product-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .product-table th, .product-table td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        .product-table th { background-color: #007bff; color: white; }
+        .product-table tr:nth-child(even) { background-color: #f9f9f9; }
+        .product-table tr:hover { background-color: #f1f1f1; }
+        .action-links a { color: #007bff; text-decoration: none; margin-right: 10px; }
+        .action-links a.delete { color: #dc3545; }
+        .message { padding: 15px; margin-bottom: 20px; border-radius: 4px; font-weight: bold; }
+        .message.success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .message.error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .filter-container {
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .filter-container label {
+            font-weight: bold;
+            color: #555;
+        }
+        .filter-container select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .btn-filter {
+            padding: 8px 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .btn-filter:hover {
+            background-color: #218838;
+        }
+
+        /* CSS cho Phân trang */
+        .pagination {
+            margin-top: 25px;
+            text-align: center;
+        }
+        .pagination a {
+            display: inline-block;
+            padding: 8px 16px;
+            margin: 0 4px;
+            text-decoration: none;
+            color: #007bff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        .pagination a:hover {
+            background-color: #f4f4f4;
+        }
+        .pagination a.active {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+            font-weight: bold;
+        }
+        .pagination a.disabled {
+            color: #ccc;
+            pointer-events: none;
+            border-color: #eee;
+        }

@@ -1,0 +1,415 @@
+* {
+  box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    height: 100%;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #4facfe, #35c8cf);
+  padding: 10px 30px;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Style cho icon giỏ hàng trong nav */
+.cart-icon-nav {
+  position: relative;
+}
+
+.cart-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background-color: #ff4444;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 50%;
+  min-width: 20px;
+  text-align: center;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* Style cho nút đăng xuất */
+#btn-logout {
+  color: white;
+  text-decoration: none;
+  background: rgba(239, 68, 68, 0.8);
+  padding: 5px 10px;
+  border-radius: 6px;
+  transition: 0.2s;
+  display: inline-block;
+  margin-top: 5px;
+}
+
+#btn-logout:hover {
+  background: rgba(220, 38, 38, 0.9);
+  text-decoration: underline;
+}
+
+
+/* nhóm logo + chữ */
+.logo-container {
+  display: flex;
+  align-items: center;     /* căn giữa theo chiều dọc */
+  gap: 15px;               /* khoảng cách giữa ảnh và chữ */
+}
+
+/* ảnh logo */
+.logo {
+  width: 95px;             /* chỉnh kích thước ảnh */
+  height: 95px;
+  border-radius: 50%;      /* làm tròn ảnh */
+  object-fit: cover;       /* giữ tỉ lệ ảnh */
+}
+
+/* chữ tiêu đề */
+.logo-container h1 {
+  font-size: 24px;
+  margin: 0;
+  font-weight: bold;
+}
+
+.menu{
+  background: none;     /* bỏ nền */
+  border: none;         /* bỏ khung viền */
+  color: white;         /* đổi màu chữ/icon */
+  font-size: 20px;
+  cursor: pointer;      /* hiện con trỏ tay khi hover */
+}
+
+.menu:hover {
+  opacity: 0.8;
+} 
+
+nav {
+  background: none;
+  padding: 10px 0;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li a {
+  position: relative;
+  color: white;
+  text-decoration: none;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+/* underline riêng bên dưới background */
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;            /* nằm dưới nền 1 chút */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;                /* ban đầu ẩn */
+  height: 3px;
+  background: white;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* hover -> underline chạy ra */
+nav ul li a:hover::after {
+  width: 80%;              /* chạy ra giữa đẹp hơn full 100% */
+}
+
+
+/* khung menu hiện ra */
+aside {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 100%;
+  background: #a8cef4;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  z-index: 1500; /* cao hơn header */
+  padding: 60px 20px 20px; /* chừa chỗ cho nút đóng */
+}
+
+aside.active {
+  transform: translateX(0);
+}
+
+
+    /* ----- NÚT ĐÓNG (×) ----- */
+#closeBtn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: #334155;
+  cursor: pointer;
+  z-index: 1600; /* đảm bảo nằm trên cùng */
+}
+
+    /* ----- OVERLAY ----- */
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+  z-index: 1400;
+}
+
+#overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+#sidebar {
+  width: 18%;
+  padding: 10px,15px;
+  background-color: #8cb8f3;
+}
+ #sidebar  ul {
+  list-style: none;
+  padding: 0;
+}
+
+/* 2. Điều chỉnh khoảng cách giữa các mục */
+#sidebar  li {
+  margin-bottom: 10px;
+  /* Chúng ta sẽ dùng margin nhỏ hơn một chút */
+  margin-bottom: 5px;
+}
+
+/* 3. BIẾN LINK THÀNH NÚT (Phần quan trọng nhất) */
+#sidebar a {
+  color: #1e293b;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 20px; /* (Giữ nguyên từ code cũ của bạn) */
+
+  /* --- PHẦN THÊM VÀO CHO ĐẸP HƠN --- */
+
+  /* Biến link thành 1 khối để chiếm hết chiều ngang */
+  display: block; 
+  
+  /* * Đây chính là PADDING! 
+   * Tạo 12px đệm trên/dưới và 15px đệm trái/phải 
+   * để làm "nút" to ra, đầy đặn hơn.
+   */
+  padding: 12px 15px; 
+  
+  /* Bo góc cho mềm mại */
+  border-radius: 10px; 
+  
+  /* * Đây là ANIMATION! 
+   * Báo trình duyệt rằng mọi thay đổi (all) 
+   * sẽ diễn ra mượt mà trong 0.2 giây.
+   */
+  transition: all 0.2s ease-in-out;
+}
+
+/* 4. HIỆU ỨNG KHI DI CHUỘT (Animation đẹp) */
+#sidebar a:hover {
+  color: #0f172a; /* Chữ đậm hơn (giữ nguyên) */
+  
+  /* Thêm một lớp nền mờ khi di chuột */
+  background-color: #e2e8f0; 
+  
+  /* Hiệu ứng trượt nhẹ sang phải */
+  transform: translateX(5px); 
+}
+
+
+/* ----- SUBMENU ----- */
+/* Cho sidebar có layout dọc và user-section nằm cuối */
+#sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* phần menu trên, user dưới */
+  height: 100vh; /* chiếm toàn bộ chiều cao màn hình */
+  background:linear-gradient(13deg, #4facfe, #00f2fe);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Căn chỉnh icon và chữ đăng nhập */
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #ccc;
+  padding-top: 15px;
+}
+
+.user-icon {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+/* Style cho nút đăng nhập/đăng ký */
+.user-actions a {
+  display: inline-block;
+  text-decoration: none;
+  color: #222;
+  font-weight: 500;
+  margin-right: 10px;
+  background: #e4e7eb;
+  padding: 5px 10px;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+.user-actions a:hover {
+  background: #d0d4d9;
+}
+
+#btn-login {
+  color: white;
+  text-decoration: none;
+}
+
+#btn-register {
+  color: white; 
+  text-decoration: none; /* Bỏ gạch chân mặc định */
+}
+#btn-register:hover,
+#btn-login:hover {
+  color:#334155;
+  text-decoration: underline;
+}
+
+
+/* 1. Khung chứa chính của carousel */
+.carousel-container {
+  width: 100%;
+  height: 450px; /* Chiều cao cố định cho carousel */
+  max-width: auto;
+  margin: auto;
+  position: relative; /* Quan trọng để định vị các nút */
+  overflow: hidden; /* Đây là chìa khóa! Ẩn các ảnh bên ngoài */
+  border-radius: 5px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+  /* 2. Lớp trượt (chứa tất cả slide) */
+.carousel-slider {
+  display: flex; /* Xếp các slide thành 1 HÀNG DÀI */
+            
+  /* Hiệu ứng trượt mượt mà */
+  transition: transform 0.5s ease-in-out; 
+}
+
+/* 3. Từng slide (từng ảnh) */
+.carousel-slide {
+  min-width: 100%; /* Mỗi slide chiếm 100% chiều rộng khung */
+  box-sizing: border-box;
+}
+
+.carousel-slide img {
+  width: 100%; /* Ảnh tự co dãn theo slide */
+  height: 450px; /* Chiều cao cố định để tránh nhảy layout */
+  display: block; /* Bỏ khoảng trống thừa dưới ảnh */
+}
+
+/* 4. Hai nút Bấm (Trước/Sau) */
+.carousel-btn {
+  position: absolute; /* Nằm đè lên trên ảnh */
+  top: 50%;
+  transform: translateY(-50%); /* Căn giữa dọc */
+  background-color: rgba(255, 255, 255, 0.7);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 10;
+  transition: background-color 0.2s;
+}
+
+.carousel-btn:hover {
+  background-color: rgba(255, 255, 255, 1);
+}
+
+.btn-prev {
+  left: 15px;
+}
+
+.btn-next {
+  right: 15px;
+}
+
+/* 5. Các dấu chấm (Pagination) */
+.carousel-dots {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  background-color: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+/* Dấu chấm của slide hiện tại */
+.dot.active {
+  background-color: rgba(255, 255, 255, 1);
+}
+
+
+
+/* Footer */
+.footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: auto;
+}
+
+
